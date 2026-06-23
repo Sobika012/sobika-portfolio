@@ -1,0 +1,20 @@
+version: '3'
+
+services:
+  flask:
+    build: ./backend
+    container_name: flask_app
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+    container_name: redis_db
+
+  nginx:
+    build: ./nginx
+    container_name: nginx_server
+    ports:
+      - "8080:80"
+    depends_on:
+      - flask
